@@ -69,5 +69,66 @@ To contribute back, push a branch to your fork and open a pull request targeting
 - **Hand not detected:** make sure the full hand stays inside the frame; reduce detection thresholds in `HandTracker` if needed.
 - **Old sprites showing:** delete the `assets/` folder or bump `ASSET_VERSION` in `src/asset_utils.py`; the generator will redraw every PNG on the next launch.
 
+## Deployment
+
+### Option 1: Build Standalone Executable
+
+**Prerequisite:** Install build dependencies:
+```powershell
+pip install -e ".[dev]"
+```
+
+#### Windows
+```powershell
+# Run the build script
+.\build.bat
+```
+
+The executable will be created at `dist\FruitNinja.exe`.
+
+#### Linux/Mac
+```bash
+# Make the script executable
+chmod +x build.sh
+# Run the build script
+./build.sh
+```
+
+The executable will be created at `dist/FruitNinja`.
+
+### Option 2: Install as Python Package
+
+```powershell
+# Install in development mode (includes dev tools)
+pip install -e ".[dev]"
+
+# Or install from PyPI (if published)
+pip install webcam-fruit-ninja
+
+# Run the game
+python -m src.main
+```
+
+### Option 3: Using Docker
+
+Build and run:
+```bash
+docker build -t fruit-ninja .
+docker run --privileged -it fruit-ninja
+```
+
+> **Note:** The `--privileged` flag is required for webcam access in Docker.
+
+### Option 4: Source Distribution
+
+```powershell
+# Create source distribution
+python -m build
+
+# This creates:
+# - dist/webcam-fruit-ninja-1.0.0.tar.gz (source archive)
+# - dist/webcam-fruit-ninja-1.0.0.whl (wheel package)
+```
+
 ## Creator
 Built with ❤️ by **tubakhxn**. Feel free to credit or tag the dev when you show off your webcam slicing skills.

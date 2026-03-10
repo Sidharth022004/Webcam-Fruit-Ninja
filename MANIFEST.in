@@ -1,0 +1,8 @@
+# MANIFEST.in - Include assets in source distributions
+include README.md
+include LICENSE
+include requirements.txt
+include setup.py
+include fruit_ninja.spec
+recursive-include assets *.png
+recursive-include src *.py
